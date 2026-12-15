@@ -30,15 +30,17 @@ header p{font-size:.88rem;color:var(--suave)}
 .acciones{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
 .aviso{max-width:720px;margin:0 auto 32px;padding:14px 18px;border:1px dashed var(--oro);border-radius:10px;text-align:center;font-weight:500}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px}
-.torta{background:var(--papel);border:1px solid #e6d5b0;border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
-.foto{aspect-ratio:4/3;width:100%;object-fit:cover}
-.placa{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:24px;background:#efe0bd;box-shadow:inset 0 0 0 10px #efe0bd,inset 0 0 0 11px var(--oro)}
-.placa strong{font:600 2rem/1.1 'Cormorant Garamond',serif}
-.placa span{font-size:.85rem;margin-top:8px}
+.torta{background:var(--papel);border:1px solid var(--dorado);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.zoom{border:0;padding:0;cursor:zoom-in;background:#efe0bd}
+.zoom img,.placa{display:flex;width:100%;aspect-ratio:4/5;object-fit:contain;align-items:center;justify-content:center;text-align:center;background:#efe0bd;font:600 2rem 'Cormorant Garamond',serif}
+.placa[hidden]{display:none}
 .info{padding:20px;display:flex;flex-direction:column;gap:10px;flex:1}
 .info h3{font-size:1.6rem}
 .info p{color:var(--suave);flex:1}
-.precio{font:600 2rem 'Cormorant Garamond',serif;color:var(--oro)}
+.precio{font:600 1.7rem 'Cormorant Garamond',serif;color:var(--oro)}
+dialog{margin:auto;border:0;border-radius:12px;padding:10px;background:var(--papel);text-align:center;max-width:94vw}
+dialog img{display:block;max-width:100%;max-height:78vh;margin:0 auto 10px}
+dialog::backdrop{background:rgba(58,42,30,.85)}
 .confianza{background:var(--papel);border-block:1px solid var(--dorado);text-align:center}
 .nota{font:600 4rem/1 'Cormorant Garamond',serif;color:var(--oro)}
 .opiniones{margin-top:32px}
@@ -59,7 +61,7 @@ footer p{margin-bottom:10px}
     <div>
       <div class="marca"><h2 class="marca" style="margin:0;text-align:left">Heladería Ravello</h2></div>
       <p>Helado y Café · Tortas Enteras · 22 cm</p>
-      <p>Av. Gaona 3272, C1416 CABA · <strong id="estado">Abierto hasta la 01:00 hs</strong></p>
+      <p>Av. Gaona 3272, C1416 CABA · <strong id="estado">Lunes a Domingo de 12:00 a 01:00 hs</strong></p>
     </div>
     <a id="btnLlamar" class="btn" href="tel:01151371008">📞 Llamar 011 5137-1008</a>
   </div>
@@ -116,9 +118,12 @@ footer p{margin-bottom:10px}
   <button onclick="enviarWhatsApp()" style="width: 100%; background: #25D366; color: white; border: none; padding: 14px; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 1rem;">
     📲 Encargar o Consultar por WhatsApp
   </button>
+  <a class="btn" href="tel:01151371008" style="display:block;margin-top:10px">📞 Llamar 011 5137-1008</a>
 </div>
   </section>
 </main>
+
+<dialog id="visor" onclick="this.close()"><img id="visorImg" alt=""><form method="dialog"><button class="btn lleno">Cerrar</button></form></dialog>
 
 <footer>
   <div class="wrap">
@@ -139,7 +144,7 @@ const CONFIG = {
   catalogoWhatsAppUrl: "https://wa.me/5491151371008",
   condicionesEncargo: "Por encargo con 24 horas de anticipación · Seña del 50% · Incluye vela · Consultá por envíos y otros tamaños.",
   horarios: {
-    texto: "Abierto · Cierra a la 01:00 hs",
+    texto: "Abierto · Lunes a Domingo de 12:00 a 01:00 hs",
     apertura: 12.0,
     cierre: 25.0
   },
@@ -147,55 +152,48 @@ const CONFIG = {
   catalogo: [
     {
       id: "cheesecake-oreo",
-      categoria: "Tortas Enteras (22 cm)",
       nombre: "Cheesecake Oreo",
       precio: "$52.000",
-      imagenUrl: "", // Pegar URL o ruta de imagen si se desea
+      imagenUrl: "https://i.postimg.cc/ryQPJqY4/IMG-20261215-WA0001.jpg",
       desc: "Base de Oreo, cheesecake horneado, ganache de chocolate con leche y chantilly."
     },
     {
       id: "cheesecake-frutos-rojos",
-      categoria: "Tortas Enteras (22 cm)",
       nombre: "Cheesecake de Frutos Rojos",
       precio: "$55.000",
-      imagenUrl: "",
+      imagenUrl: "https://i.postimg.cc/T2C49THD/IMG-20261215-WA0002.jpg",
       desc: "Cheesecake cremoso con cobertura de frutos rojos."
     },
     {
       id: "matilda",
-      categoria: "Tortas Enteras (22 cm)",
       nombre: "Matilda",
       precio: "$55.000",
-      imagenUrl: "",
+      imagenUrl: "https://i.postimg.cc/QC4YxqTd/IMG-20261215-WA0003.jpg",
       desc: "Torta húmeda de chocolate, rellena de dulce de leche y cubierta de ganache de chocolate."
     },
     {
       id: "carrot-cake",
-      categoria: "Tortas Enteras (22 cm)",
       nombre: "Carrot Cake",
       precio: "$45.000",
-      imagenUrl: "",
+      imagenUrl: "https://i.postimg.cc/c1Xbmd58/IMG-20261215-WA0004.jpg",
       desc: "Bizcochuelo húmedo de zanahoria, nueces y canela, cubierto con crema de queso."
     },
     {
       id: "lemon-pie",
-      categoria: "Tortas Enteras (22 cm)",
       nombre: "Lemon Pie",
       precio: "$45.000",
-      imagenUrl: "",
+      imagenUrl: "https://i.postimg.cc/nV0Pknw9/IMG-20261215-WA0005.jpg",
       desc: "Base de tarta, crema de limón y merengue italiano."
     },
     {
       id: "brownie-franui",
-      categoria: "Tortas Enteras (22 cm)",
       nombre: "Brownie Franui",
       precio: "$50.000",
-      imagenUrl: "",
+      imagenUrl: "https://i.postimg.cc/4yL2N19J/IMG-20261215-WA0006.jpg",
       desc: "Brownie de chocolate con dulce de leche, crema y frutos rojos."
     },
     {
       id: "torta-de-nuez",
-      categoria: "Tortas Enteras (22 cm)",
       nombre: "Torta de Nuez",
       precio: "$50.000",
       imagenUrl: "",
@@ -214,28 +212,23 @@ const CONFIG = {
       texto: "4.3 estrellas en 424 reseñas con horario extendido hasta la 01:00."
     },
     {
-      autor: "Catálogo Ravello",
+      autor: "Pedidos por Encargo",
       estrellas: "★★★★★",
       texto: "Tortas enteras de 22 cm por encargo con 24 horas de anticipación, seña del 50% e incluyen vela."
     }
   ]
 };
 
-  function consultarItem(nombreItem) {
-    const select = document.getElementById('productoInteres');
-    for (let i = 0; i < select.options.length; i++) {
-      if (select.options[i].value.toLowerCase().includes(nombreItem.toLowerCase())) {
-        select.selectedIndex = i;
-        break;
-      }
-    }
-    document.getElementById('seccion-consulta').scrollIntoView({ behavior: 'smooth' });
+  function pedirDirectoWhatsApp(nombreTorta, precio) {
+    const mensaje = `Hola! Vi el catálogo web de Heladería Ravello y quisiera pedir/consultar por: ${nombreTorta} (${precio}).`;
+    const url = `https://api.whatsapp.com/send?phone=${CONFIG.whatsapp}&text=` + encodeURIComponent(mensaje);
+    window.open(url, '_blank');
   }
 
   function enviarWhatsApp() {
     const nombre = document.getElementById('nombreCliente').value || 'Cliente';
     const motivo = document.getElementById('productoInteres').value;
-    const mensaje = `Hola! Soy ${nombre}. Vi el catálogo web de Heladería Ravello y quisiera consultar o encargar: ${motivo}.`;
+    const mensaje = `Hola! Soy ${nombre}. Vi la propuesta web de Heladería Ravello y quisiera consultar o encargar: ${motivo}.`;
     const url = `https://api.whatsapp.com/send?phone=${CONFIG.whatsapp}&text=` + encodeURIComponent(mensaje);
     window.open(url, '_blank');
   }
@@ -246,22 +239,27 @@ $('waHero').href = CONFIG.catalogoWhatsAppUrl;
 $('mapa').href = CONFIG.mapsUrl;
 $('aviso').textContent = $('condiciones').textContent = CONFIG.condicionesEncargo;
 
+function verGrande(url) {
+  $('visorImg').src = url;
+  $('visor').showModal();
+}
+
 $('grilla').innerHTML = CONFIG.catalogo.map(item => `
   <article class="torta">
-    ${item.imagenUrl
-      ? `<img class="foto" src="${item.imagenUrl}" alt="${item.nombre}" loading="lazy">`
-      : `<div class="foto placa" aria-hidden="true"><strong>${item.nombre}</strong><span>${item.categoria}</span></div>`}
+    ${item.imagenUrl ? `<button type="button" class="zoom" onclick="verGrande('${item.imagenUrl}')" aria-label="Ampliar foto de ${item.nombre}">
+      <img src="${item.imagenUrl}" alt="${item.nombre}" loading="lazy" onerror="this.parentElement.nextElementSibling.hidden=false;this.parentElement.remove()"></button>` : ''}
+    <div class="placa" ${item.imagenUrl ? 'hidden' : ''}><strong>${item.nombre}</strong></div>
     <div class="info">
       <h3>${item.nombre}</h3>
       <p>${item.desc}</p>
       <div class="precio">${item.precio}</div>
-      <button class="btn lleno" onclick="consultarItem('${item.nombre}')">Encargar por WhatsApp</button>
+      <button class="btn lleno" onclick="pedirDirectoWhatsApp('${item.nombre}', '${item.precio}')">Pedir por WhatsApp</button>
     </div>
   </article>`).join('');
 
 $('opiniones').innerHTML = CONFIG.resenasReales.map(r => `
   <blockquote>
-    ${r.autor.includes('Catálogo') ? '' : `<div class="estrellas">${r.estrellas}</div>`}
+    ${r.autor === 'Pedidos por Encargo' ? '' : `<div class="estrellas">${r.estrellas}</div>`}
     <p>${r.texto}</p>
     <cite>${r.autor}</cite>
   </blockquote>`).join('');

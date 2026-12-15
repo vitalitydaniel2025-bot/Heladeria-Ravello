@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heladería Ravello · Helado, café y tortas enteras</title>
+<meta name="description" content="Heladería Ravello, Av. Gaona 3272, CABA. Helado, café y tortas enteras de 22 cm por encargo.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--crema:#f8f1e3;--papel:#fffaf0;--dorado:#c6a15b;--oro:#7d5f24;--cacao:#3a2a1e;--suave:#6d5c4b}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--crema);color:var(--cacao);font:400 1rem/1.6 Jost,system-ui,sans-serif}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;line-height:1.1}
+h2{font-size:clamp(2rem,6vw,3rem);text-align:center;margin-bottom:12px}
+.wrap{width:min(1080px,100% - 32px);margin:auto}
+section{padding:56px 0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--oro);outline-offset:3px}
+header{border-bottom:1px solid var(--dorado);padding:16px 0;background:var(--papel)}
+header .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+.marca{font-size:1.9rem}
+header p{font-size:.88rem;color:var(--suave)}
+.btn{display:inline-block;padding:12px 24px;border:1px solid var(--cacao);border-radius:40px;background:transparent;color:var(--cacao);font:600 .95rem Jost,sans-serif;text-decoration:none;text-align:center;cursor:pointer}
+.btn.lleno{background:var(--cacao);color:var(--papel)}
+.hero{text-align:center;padding:40px 0}
+.marco{border:1px solid var(--dorado);outline:1px solid var(--dorado);outline-offset:6px;border-radius:220px 220px 16px 16px;padding:80px 20px 48px;background:var(--papel)}
+.hero h1{font-size:clamp(2.6rem,9vw,5rem);max-width:12ch;margin:0 auto 16px}
+.hero p{max-width:46ch;margin:0 auto 28px;color:var(--suave)}
+.acciones{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.aviso{max-width:720px;margin:0 auto 32px;padding:14px 18px;border:1px dashed var(--oro);border-radius:10px;text-align:center;font-weight:500}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px}
+.torta{background:var(--papel);border:1px solid #e6d5b0;border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.foto{aspect-ratio:4/3;width:100%;object-fit:cover}
+.placa{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:24px;background:#efe0bd;box-shadow:inset 0 0 0 10px #efe0bd,inset 0 0 0 11px var(--oro)}
+.placa strong{font:600 2rem/1.1 'Cormorant Garamond',serif}
+.placa span{font-size:.85rem;margin-top:8px}
+.info{padding:20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.info h3{font-size:1.6rem}
+.info p{color:var(--suave);flex:1}
+.precio{font:600 2rem 'Cormorant Garamond',serif;color:var(--oro)}
+.confianza{background:var(--papel);border-block:1px solid var(--dorado);text-align:center}
+.nota{font:600 4rem/1 'Cormorant Garamond',serif;color:var(--oro)}
+.opiniones{margin-top:32px}
+blockquote{padding:20px;border-top:2px solid var(--dorado)}
+blockquote cite{display:block;margin-top:10px;font-size:.85rem;color:var(--suave)}
+.estrellas{color:var(--oro);letter-spacing:2px}
+#seccion-consulta{max-width:560px;margin:auto}
+#seccion-consulta h3{font-size:1.7rem;margin-bottom:8px}
+input,select{font:inherit;color:var(--cacao);background:#fff}
+footer{background:var(--cacao);color:var(--crema);padding:40px 0;text-align:center}
+footer p{margin-bottom:10px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div>
+      <div class="marca"><h2 class="marca" style="margin:0;text-align:left">Heladería Ravello</h2></div>
+      <p>Helado y Café · Tortas Enteras · 22 cm</p>
+      <p>Av. Gaona 3272, C1416 CABA · <strong id="estado">Abierto hasta la 01:00 hs</strong></p>
+    </div>
+    <a id="btnLlamar" class="btn" href="tel:01151371008">📞 Llamar 011 5137-1008</a>
+  </div>
+</header>
+
+<main>
+  <div class="hero wrap">
+    <div class="marco">
+      <h1>Tortas enteras para compartir</h1>
+      <p>De 22 cm y por encargo, con 24 horas de anticipación. En el local, helado y café hasta la 01:00.</p>
+      <div class="acciones">
+        <a class="btn lleno" href="#catalogo">Ver las tortas</a>
+        <a class="btn" id="waHero" href="https://wa.me/5491151371008" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+  <section id="catalogo" class="wrap">
+    <h2>Catálogo · Tortas Enteras (22 cm)</h2>
+    <p class="aviso" id="aviso"></p>
+    <div class="grid" id="grilla"></div>
+  </section>
+
+  <section class="confianza">
+    <div class="wrap">
+      <div class="nota">4.3 ★</div>
+      <p>424 reseñas en Google Maps</p>
+      <div class="grid opiniones" id="opiniones"></div>
+    </div>
+  </section>
+
+  <section class="wrap">
+<div id="seccion-consulta" class="pedido-box" style="padding: 20px; background: #fff; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.06);">
+  <h3>¿Querés hacer un encargo o consultar?</h3>
+  <p style="color: #666; font-size: 0.9rem; margin-bottom: 15px;">Escribinos al WhatsApp de Heladería Ravello (011 5137-1008). Por encargo con 24 hs de anticipación, seña del 50% e incluye vela. Consultá por envíos y otros tamaños.</p>
+
+  <div style="margin-bottom: 12px;">
+    <input type="text" id="nombreCliente" placeholder="Tu nombre y fecha deseada" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px;">
+  </div>
+  
+  <div style="margin-bottom: 12px;">
+    <select id="productoInteres" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px;">
+      <option value="Cheesecake Oreo ($52.000)">Cheesecake Oreo — $52.000</option>
+      <option value="Cheesecake de Frutos Rojos ($55.000)">Cheesecake de Frutos Rojos — $55.000</option>
+      <option value="Matilda ($55.000)">Matilda — $55.000</option>
+      <option value="Carrot Cake ($45.000)">Carrot Cake — $45.000</option>
+      <option value="Lemon Pie ($45.000)">Lemon Pie — $45.000</option>
+      <option value="Brownie Franui ($50.000)">Brownie Franui — $50.000</option>
+      <option value="Torta de Nuez ($50.000)">Torta de Nuez — $50.000</option>
+      <option value="Consulta por envíos u otros tamaños">Consulta por envíos u otros tamaños</option>
+    </select>
+  </div>
+
+  <button onclick="enviarWhatsApp()" style="width: 100%; background: #25D366; color: white; border: none; padding: 14px; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 1rem;">
+    📲 Encargar o Consultar por WhatsApp
+  </button>
+</div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><a id="mapa" href="#" target="_blank" rel="noopener">📍 Av. Gaona 3272 · Ver en Google Maps</a></p>
+    <p id="condiciones"></p>
+  </div>
+</footer>
+
+<script>
+const CONFIG = {
+  nombreLocal: "Heladería Ravello",
+  subtituloMarca: "Helado y Café · Tortas Enteras · 22 cm",
+  direccion: "Av. Gaona 3272, C1416 CABA",
+  telefono: "5491151371008",
+  telefonoLlamar: "01151371008",
+  telefonoVisible: "011 5137-1008",
+  whatsapp: "5491151371008",
+  catalogoWhatsAppUrl: "https://wa.me/5491151371008",
+  condicionesEncargo: "Por encargo con 24 horas de anticipación · Seña del 50% · Incluye vela · Consultá por envíos y otros tamaños.",
+  horarios: {
+    texto: "Abierto · Cierra a la 01:00 hs",
+    apertura: 12.0,
+    cierre: 25.0
+  },
+  mapsUrl: "https://www.google.com/maps/search/?api=1&query=Heladeria+Ravello+Av+Gaona+3272+Buenos+Aires",
+  catalogo: [
+    {
+      id: "cheesecake-oreo",
+      categoria: "Tortas Enteras (22 cm)",
+      nombre: "Cheesecake Oreo",
+      precio: "$52.000",
+      imagenUrl: "", // Pegar URL o ruta de imagen si se desea
+      desc: "Base de Oreo, cheesecake horneado, ganache de chocolate con leche y chantilly."
+    },
+    {
+      id: "cheesecake-frutos-rojos",
+      categoria: "Tortas Enteras (22 cm)",
+      nombre: "Cheesecake de Frutos Rojos",
+      precio: "$55.000",
+      imagenUrl: "",
+      desc: "Cheesecake cremoso con cobertura de frutos rojos."
+    },
+    {
+      id: "matilda",
+      categoria: "Tortas Enteras (22 cm)",
+      nombre: "Matilda",
+      precio: "$55.000",
+      imagenUrl: "",
+      desc: "Torta húmeda de chocolate, rellena de dulce de leche y cubierta de ganache de chocolate."
+    },
+    {
+      id: "carrot-cake",
+      categoria: "Tortas Enteras (22 cm)",
+      nombre: "Carrot Cake",
+      precio: "$45.000",
+      imagenUrl: "",
+      desc: "Bizcochuelo húmedo de zanahoria, nueces y canela, cubierto con crema de queso."
+    },
+    {
+      id: "lemon-pie",
+      categoria: "Tortas Enteras (22 cm)",
+      nombre: "Lemon Pie",
+      precio: "$45.000",
+      imagenUrl: "",
+      desc: "Base de tarta, crema de limón y merengue italiano."
+    },
+    {
+      id: "brownie-franui",
+      categoria: "Tortas Enteras (22 cm)",
+      nombre: "Brownie Franui",
+      precio: "$50.000",
+      imagenUrl: "",
+      desc: "Brownie de chocolate con dulce de leche, crema y frutos rojos."
+    },
+    {
+      id: "torta-de-nuez",
+      categoria: "Tortas Enteras (22 cm)",
+      nombre: "Torta de Nuez",
+      precio: "$50.000",
+      imagenUrl: "",
+      desc: "Torta de harina de nuez con dulce de leche y crema chantilly."
+    }
+  ],
+  resenasReales: [
+    {
+      autor: "Google Maps",
+      estrellas: "★★★★★",
+      texto: "Heladería del barrio de toda la vida con sabores exquisitos y variedad para acompañar con café y tortas."
+    },
+    {
+      autor: "Visitantes en Google Maps",
+      estrellas: "★★★★☆",
+      texto: "4.3 estrellas en 424 reseñas con horario extendido hasta la 01:00."
+    },
+    {
+      autor: "Catálogo Ravello",
+      estrellas: "★★★★★",
+      texto: "Tortas enteras de 22 cm por encargo con 24 horas de anticipación, seña del 50% e incluyen vela."
+    }
+  ]
+};
+
+  function consultarItem(nombreItem) {
+    const select = document.getElementById('productoInteres');
+    for (let i = 0; i < select.options.length; i++) {
+      if (select.options[i].value.toLowerCase().includes(nombreItem.toLowerCase())) {
+        select.selectedIndex = i;
+        break;
+      }
+    }
+    document.getElementById('seccion-consulta').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  function enviarWhatsApp() {
+    const nombre = document.getElementById('nombreCliente').value || 'Cliente';
+    const motivo = document.getElementById('productoInteres').value;
+    const mensaje = `Hola! Soy ${nombre}. Vi el catálogo web de Heladería Ravello y quisiera consultar o encargar: ${motivo}.`;
+    const url = `https://api.whatsapp.com/send?phone=${CONFIG.whatsapp}&text=` + encodeURIComponent(mensaje);
+    window.open(url, '_blank');
+  }
+
+const $ = id => document.getElementById(id);
+$('btnLlamar').href = "tel:" + CONFIG.telefonoLlamar;
+$('waHero').href = CONFIG.catalogoWhatsAppUrl;
+$('mapa').href = CONFIG.mapsUrl;
+$('aviso').textContent = $('condiciones').textContent = CONFIG.condicionesEncargo;
+
+$('grilla').innerHTML = CONFIG.catalogo.map(item => `
+  <article class="torta">
+    ${item.imagenUrl
+      ? `<img class="foto" src="${item.imagenUrl}" alt="${item.nombre}" loading="lazy">`
+      : `<div class="foto placa" aria-hidden="true"><strong>${item.nombre}</strong><span>${item.categoria}</span></div>`}
+    <div class="info">
+      <h3>${item.nombre}</h3>
+      <p>${item.desc}</p>
+      <div class="precio">${item.precio}</div>
+      <button class="btn lleno" onclick="consultarItem('${item.nombre}')">Encargar por WhatsApp</button>
+    </div>
+  </article>`).join('');
+
+$('opiniones').innerHTML = CONFIG.resenasReales.map(r => `
+  <blockquote>
+    ${r.autor.includes('Catálogo') ? '' : `<div class="estrellas">${r.estrellas}</div>`}
+    <p>${r.texto}</p>
+    <cite>${r.autor}</cite>
+  </blockquote>`).join('');
+
+// Estado según la hora de Buenos Aires
+(function () {
+  const partes = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'America/Argentina/Buenos_Aires', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+  }).format(new Date()).split(':');
+  const hora = Number(partes[0]) + Number(partes[1]) / 60;
+  const { apertura, cierre, texto } = CONFIG.horarios;
+  const abierto = hora >= apertura || hora < cierre - 24;
+  $('estado').textContent = abierto ? texto : "Cerrado · Abre a las 12:00 hs";
+})();
+</script>
+</body>
+</html>
